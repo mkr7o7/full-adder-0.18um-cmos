@@ -20,10 +20,15 @@ The schematic version of the same design reaches 164 ps and 206.9 µW; extractio
 and 24 % power. That 31 fF of added switched capacitance per input transition is the result the
 project was built to measure.
 
-![Full adder layout](figures/layout/full_adder_layout.png)
+## Schematic and test bench
 
-*Assembled full-adder layout: five cells in one row, supply straps along the top and bottom rails,
-inter-cell routing on Metal 2 and Metal 3.*
+![Full adder schematic with test bench](figures/schematic/adder_testbench.png)
+
+*The complete schematic: two XOR_GATE, two AND_GATE and one OR_GATE cell wired hierarchically.
+V1, V2 and V3 are the input pulse sources on A, B and Cin — periods 4, 8 and 16 ns with 50 ps
+edges, so the inputs count through all eight states — and C1 and C_OUT are the 5 fF output loads.
+This is the netlist the extracted layout is measured against, so the comparison in the results
+section uses the same stimuli and the same loads on both sides.*
 
 ## Design
 
@@ -40,9 +45,16 @@ Total gate width is 190 µm (124 µm PMOS + 66 µm NMOS).
 | AND2 | 4, 4, 4 | 4, 4, 2 | 8 |
 | OR2 | 8, 8, 4 | 2, 2, 2 | 6 |
 
+## Layout
+
 The layout is one row rather than a folded block: the XOR2 is the tallest cell at 15.46 µm and
 sets the cell height, and keeping the row flat keeps the carry route short. The Cin → Cout path
 shows the smallest extraction penalty (+20.1 %) precisely because that route is direct.
+
+![Full adder layout](figures/layout/full_adder_layout.png)
+
+*Assembled full-adder layout: five cells in one row, supply straps along the top and bottom rails,
+inter-cell routing on Metal 2 and Metal 3.*
 
 ## Schematic versus post-layout
 
@@ -87,12 +99,9 @@ Extracted wiring = 158.8 - 127.7 = 31.1 fF  (+24.3 %)
 
 ## Layout cells
 
-| | |
-|---|---|
-| ![XOR2](figures/layout/cell_xor2.png) | ![AND2](figures/layout/cell_and2.png) |
-| XOR2 — 12 transistors, tallest cell, sets row height | AND2 — 8 transistors, doubled series pull-up |
-| ![OR2](figures/layout/cell_or2.png) | ![Output comparison](figures/results/schematic_vs_layout_outputs.png) |
-| OR2 — 6 transistors, dual of the AND2 | Sum and Cout, schematic (lower of each pair) versus extracted |
+| ![XOR2](figures/layout/cell_xor2.png) | ![AND2](figures/layout/cell_and2.png) | ![OR2](figures/layout/cell_or2.png) |
+|---|---|---|
+| XOR2 — 12 transistors, tallest cell, sets row height | AND2 — 8 transistors, doubled series pull-up | OR2 — 6 transistors, dual of the AND2 |
 
 ## Results and simulation
 
@@ -102,8 +111,8 @@ Extracted wiring = 158.8 - 127.7 = 31.1 fF  (+24.3 %)
 | Reference inverter VTC with supply current | Reference inverter transient response |
 | ![Adder transient](figures/transient/adder_transient_1cycle.png) | ![Four cycles](figures/transient/adder_transient_4cycles.png) |
 | Full adder, one complete input cycle | Four cycles used for the power average |
-| ![Inputs](figures/results/input_waveform_comparison.png) | ![Test bench](figures/schematic/adder_testbench.png) |
-| Input stimuli, extracted (top of each pair) versus schematic | Full-adder test bench |
+| ![Inputs](figures/results/input_waveform_comparison.png) | ![Schematic vs layout](figures/results/schematic_vs_layout_outputs.png) |
+| Input stimuli, extracted (top of each pair) versus schematic | Sum and Cout, schematic versus extracted |
 
 ## Report
 
