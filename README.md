@@ -100,7 +100,7 @@ Extracted wiring = 158.8 - 127.7 = 31.1 fF  (+24.3 %)
 |---|---|
 | ![Inverter VTC](figures/schematic/inverter_vtc.png) | ![Inverter transient](figures/schematic/inverter_transient.png) |
 | Reference inverter VTC with supply current | Reference inverter transient response |
-| ![Adder transient](figures/simulation/adder_transient_1cycle.png) | ![Four cycles](figures/simulation/adder_transient_4cycles.png) |
+| ![Adder transient](figures/transient/adder_transient_1cycle.png) | ![Four cycles](figures/transient/adder_transient_4cycles.png) |
 | Full adder, one complete input cycle | Four cycles used for the power average |
 | ![Inputs](figures/results/input_waveform_comparison.png) | ![Test bench](figures/schematic/adder_testbench.png) |
 | Input stimuli, extracted (top of each pair) versus schematic | Full-adder test bench |
