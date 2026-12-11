@@ -1,0 +1,55 @@
+# ── PDK / foundry files: never commit ──────────────────────────────
+*.lib
+*.scs
+*.il
+*.tf
+*.cdsinit
+*.cdsenv
+*.raw
+*.psf
+*.log
+*.svdb
+*.ldb
+*.gds
+*.GDS
+*.oas
+*.cal
+*.rul
+*.drc.res
+*.ext
+*.pex.netlist
+tsmc180*
+GPDK*
+cds.lib
+display.drf
+*.tf*
+*.tech
+
+# ── Cadence project internals ──────────────────────────────────────
+cds.log
+*.cdslck
+*.oa
+*.cds
+.cdslib
+*.strm
+*.sum*
+spectre.out
+*.ahdlcmi
+netlist/
+simulation/
+
+# ── OS / editor noise ──────────────────────────────────────────────
+.DS_Store
+._*
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# ── LaTeX build byproducts ─────────────────────────────────────────
+*.aux
+*.toc
+*.out
+*.spl
+*.fls
+*.fdb_latexmk
